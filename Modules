@@ -1,0 +1,64 @@
+prg1:employee.py
+
+def get_details():
+    name = input("Enter Employee Name: ")
+    emp_id = input("Enter Employee ID: ")
+    basic = float(input("Enter Basic Salary: "))
+    return name, emp_id, basic
+def calculate_salary(basic):
+    hra = basic * 0.20
+    da = basic * 0.10
+    if basic >= 20000:
+        bonus = 2000
+    else:
+        bonus = 1000
+    total = basic + hra + da + bonus
+    return hra, da, bonus, total
+def display_details(name, emp_id, basic, hra, da, bonus, total):
+    print("\n===== EMPLOYEE SALARY SLIP =====")
+    print("Employee Name:", name)
+    print("Employee ID:", emp_id)
+    print("Basic Salary:", basic)
+    print("HRA:", hra)
+    print("DA:", da)
+    print("Bonus:", bonus)
+    print("Total Salary:", total)
+
+
+
+
+
+
+
+
+
+
+prg2:main.py
+
+from employee import get_details, calculate_salary, display_details
+print("========================================")
+print("EMPLOYEE MANAGEMENT SYSTEM")
+print("========================================")
+print("\nWelcome to Employee Salary Management")
+print("\nPlease Enter Employee Information")
+name, emp_id, basic = get_details()
+print("\nChecking Employee Salary...")
+
+if basic > 0:
+    print("Valid Salary")
+    hra, da, bonus, total = calculate_salary(basic)
+    print("\nSalary Calculation Completed!")
+    print("Preparing Employee Salary Slip...")
+    display_details(name, emp_id, basic, hra, da, bonus, total)
+   if total >= 25000:
+        print("\nSalary Category: High Salary")
+    else:
+        print("\nSalary Category: Normal Salary")
+    else:
+    print("\nInvalid Basic Salary!")
+    print("Please Enter a Positive Salary Amount.")
+
+print("\n========================================")
+print("Thank You for Using Our System!")
+print("========================================")
+
